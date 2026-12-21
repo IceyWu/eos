@@ -44,9 +44,13 @@ export class EosSceneMarker extends HTMLElementBase {
 			root.querySelector("button")?.addEventListener("click", (event) => {
 				// The ancestor may treat any native click as a request to preview the slide.
 				event.stopPropagation();
-				this.dispatchEvent(new CustomEvent("marker-activate", { bubbles: true, composed: true }));
+				this.dispatchEvent(
+					new CustomEvent("marker-activate", { bubbles: true, composed: true }),
+				);
 			});
-			root.querySelector("slot")?.addEventListener("slotchange", () => this.updateContent());
+			root
+				.querySelector("slot")
+				?.addEventListener("slotchange", () => this.updateContent());
 			const card = root.querySelector(".card");
 			card?.addEventListener("pointerdown", (event) => event.stopPropagation());
 			card?.addEventListener("click", (event) => event.stopPropagation());
@@ -81,7 +85,8 @@ export class EosSceneMarker extends HTMLElementBase {
 		label.toggleAttribute("hidden", !name);
 		title.textContent = name;
 		description.textContent = detail;
-		const customContent = root?.querySelector("slot")?.assignedElements().length ?? 0;
+		const customContent =
+			root?.querySelector("slot")?.assignedElements().length ?? 0;
 		const canExpand = detail.trim().length > 0 || customContent > 0;
 		card.hidden = !this.expanded || !canExpand;
 		if (canExpand) {

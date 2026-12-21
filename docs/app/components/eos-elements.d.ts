@@ -10,6 +10,7 @@ declare namespace React {
     'eos-scrollbar': React.HTMLAttributes<HTMLElement> & Record<string, unknown>;
     'eos-scene': React.HTMLAttributes<HTMLElement> & Record<string, unknown>;
     'eos-scene-item': React.HTMLAttributes<HTMLElement> & Record<string, unknown>;
+    'eos-scene-marker': React.HTMLAttributes<HTMLElement> & Record<string, unknown>;
     }
   }
 }
