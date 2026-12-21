@@ -33,6 +33,26 @@ export default function SceneDemo() {
 		y: number;
 	} | null>(null);
 	const selected = points.find((point) => point.id === active);
+	useEffect(() => {
+		const frame = frameRef.current;
+		if (!frame) return;
+		const activate = (event: Event) => {
+			const target = event.target;
+			if (!(target instanceof HTMLElement)) return;
+			const id = target.dataset.pointId;
+			if (!id) return;
+			if (suppressPointClick.current === id) {
+				suppressPointClick.current = null;
+				return;
+			}
+			if (debugMode === "idle") {
+				setActive((current) => current === id ? null : id);
+			}
+		};
+		frame.addEventListener("marker-activate", activate);
+		return () => frame.removeEventListener("marker-activate", activate);
+	}, [debugMode]);
+
 	const getSceneCoordinates = (clientX: number, clientY: number) => {
 		const frame = frameRef.current;
 		if (!frame) return { x: 0.5, y: 0.5 };
@@ -61,12 +81,13 @@ export default function SceneDemo() {
 			setPreviewPosition(getSceneCoordinates(event.clientX, event.clientY));
 		}
 	};
-	const onMarkerPointerDown = (event: React.PointerEvent<HTMLButtonElement>, id: string) => {
+	const onMarkerPointerDown = (event: React.PointerEvent<HTMLElement>, id: string) => {
 		if (debugMode !== "idle" || !event.isPrimary || event.button !== 0) return;
 		pointDrag.current = { id, pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY, moved: false };
-		event.currentTarget.setPointerCapture(event.pointerId);
+		const trigger = event.nativeEvent.composedPath().find((node) => node instanceof HTMLButtonElement);
+		if (trigger instanceof HTMLButtonElement) trigger.setPointerCapture(event.pointerId);
 	};
-	const onMarkerPointerMove = (event: React.PointerEvent<HTMLButtonElement>, id: string) => {
+	const onMarkerPointerMove = (event: React.PointerEvent<HTMLElement>, id: string) => {
 		const drag = pointDrag.current;
 		if (!drag || drag.id !== id || drag.pointerId !== event.pointerId) return;
 		if (!drag.moved && Math.hypot(event.clientX - drag.clientX, event.clientY - drag.clientY) < 3) return;
@@ -74,7 +95,7 @@ export default function SceneDemo() {
 		const position = getSceneCoordinates(event.clientX, event.clientY);
 		setPoints((current) => current.map((point) => point.id === id ? { ...point, ...position } : point));
 	};
-	const onMarkerPointerEnd = (event: React.PointerEvent<HTMLButtonElement>, id: string) => {
+	const onMarkerPointerEnd = (event: React.PointerEvent<HTMLElement>, id: string) => {
 		const drag = pointDrag.current;
 		if (!drag || drag.id !== id || drag.pointerId !== event.pointerId) return;
 		if (drag.moved) suppressPointClick.current = id;
@@ -203,38 +224,23 @@ export default function SceneDemo() {
 				/>
 				{points.map((point) => (
 					<eos-scene-item key={point.id} suppressHydrationWarning x={point.x} y={point.y} anchor="center" z-index={active === point.id ? 4 : 1}>
-						<div className={`relative size-11${point.id === "camp" ? " scene-pin--camp" : ""}`}>
-							<button
-								className={`scene-marker group relative inline-grid size-11 place-items-center rounded-full bg-transparent p-0 touch-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--scene-accent)]${debugMode === "placing" ? " cursor-crosshair" : pointDrag.current?.id === point.id ? " cursor-grabbing" : " cursor-grab"}`}
-								type="button"
-								aria-label={`${active === point.id ? "收起" : "查看"}${point.label}详情`}
-								aria-pressed={active === point.id}
-								onPointerDown={(event) => onMarkerPointerDown(event, point.id)}
-								onPointerMove={(event) => onMarkerPointerMove(event, point.id)}
-								onPointerUp={(event) => onMarkerPointerEnd(event, point.id)}
-								onPointerCancel={(event) => onMarkerPointerEnd(event, point.id)}
-								onClick={() => {
-									if (suppressPointClick.current === point.id) { suppressPointClick.current = null; return; }
-									if (debugMode === "idle") setActive(active === point.id ? null : point.id);
-								}}
-							>
-								<span className="block size-5 rounded-full border-[3px] border-[var(--scene-surface)] bg-[color-mix(in_srgb,var(--scene-foreground)_42%,transparent)] shadow-[0_1px_5px_rgb(0_0_0_/_32%)] group-hover:bg-[var(--scene-accent)] group-aria-pressed:bg-[var(--scene-accent)]" />
-								<span className="scene-marker__label absolute left-[calc(100%+2px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-[color-mix(in_srgb,var(--scene-border)_82%,transparent)] bg-[color-mix(in_srgb,var(--scene-surface)_94%,transparent)] px-2.5 py-1 text-xs leading-4 font-medium text-[var(--scene-foreground)] shadow-[0_1px_5px_rgb(0_0_0_/_14%)]">{point.label}</span>
-							</button>
-						</div>
+						<eos-scene-marker
+							card-side={point.x > 0.5 ? "left" : "right"}
+							data-point-id={point.id}
+							description={point.description}
+							expanded={active === point.id}
+							label={point.label}
+							className={point.id === "camp" ? "scene-pin--camp" : undefined}
+							placement={point.y < 0.2 ? "below" : "above"}
+							style={{ "--eos-scene-marker-cursor": debugMode === "placing" ? "crosshair" : pointDrag.current?.id === point.id ? "grabbing" : "grab" } as React.CSSProperties}
+							onPointerDown={(event) => onMarkerPointerDown(event, point.id)}
+							onPointerMove={(event) => onMarkerPointerMove(event, point.id)}
+							onPointerUp={(event) => onMarkerPointerEnd(event, point.id)}
+							onPointerCancel={(event) => onMarkerPointerEnd(event, point.id)}
+
+						/>
 					</eos-scene-item>
 				))}
-				{selected ? (
-					<eos-scene-item suppressHydrationWarning x={selected.x} y={selected.y} anchor={selected.y < 0.2 ? (selected.x > 0.5 ? "top-right" : "top-left") : (selected.x > 0.5 ? "bottom-right" : "bottom-left")} z-index="3">
-						<article
-							className={`scene-card relative box-border w-[min(300px,70vw)] rounded-xl border border-[var(--scene-border)] bg-[var(--scene-surface)] p-4 text-[var(--scene-foreground)] shadow-[0_8px_24px_rgb(0_0_0_/_18%)]${selected.x > 0.5 ? " scene-card--right translate-x-6" : " scene-card--left -translate-x-6"}${selected.y < 0.2 ? " scene-card--below translate-y-[18px]" : " -translate-y-[18px]"}`}
-							aria-live="polite"
-						>
-							<h3 className="mb-1 text-base leading-6 font-medium">{selected.label}</h3>
-							<p className="m-0 text-sm leading-5 text-[var(--scene-muted)]">{selected.description}</p>
-						</article>
-					</eos-scene-item>
-				) : null}
 			</eos-scene>
 			</div>
 			{debugMode === "placing" && previewPosition ? (

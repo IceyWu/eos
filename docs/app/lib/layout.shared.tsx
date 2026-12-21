@@ -1,4 +1,3 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { uiTranslations } from 'fumadocs-ui/i18n';
 import { i18n } from './i18n';
 import EosNavbar from '@/components/navbar';
@@ -16,17 +15,13 @@ export const translations = i18n
     },
   });
 
-export function baseOptions(locale: string = i18n.defaultLanguage, workspace = false): BaseLayoutProps {
+export function baseOptions(locale: string = i18n.defaultLanguage, workspace = false) {
   return {
-    nav: {
-      title: null,
-      component: <EosNavbar locale={locale} workspace={workspace} />,
-    },
-    i18n,
     slots: {
+      header: () => <EosNavbar locale={locale} workspace={workspace} />,
       searchTrigger: false,
       languageSelect: false,
       themeSwitch: false,
-    },
+    } as const,
   };
 }

@@ -91,3 +91,102 @@ ${SCENE_THEME_TOKENS}
   display: block;
 }
 `;
+
+export const SCENE_MARKER_STYLES = `
+${SCENE_THEME_TOKENS}
+:host {
+  --_surface: var(--scene-surface, var(--eos-color-surface));
+  --_foreground: var(--scene-foreground, var(--eos-color-foreground));
+  --_muted: var(--scene-muted, var(--eos-color-muted-foreground, var(--_foreground)));
+  --_border: var(--scene-border, var(--eos-color-border));
+  --_label-offset: calc(50% + 11px);
+  --_marker-ink: #171717;
+  --_marker-pill: rgb(255 255 255 / 78%);
+  --_marker-ring: rgb(255 255 255 / 94%);
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+:host-context(.dark),
+:host-context([data-theme="dark"]),
+:host-context([data-eos-theme="dark"]),
+:host([data-eos-theme="dark"]) {
+  --_marker-ink: #fff;
+  --_marker-pill: rgb(0 0 0 / 58%);
+  --_marker-ring: rgb(0 0 0 / 78%);
+}
+button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: var(--eos-scene-marker-cursor, pointer);
+  touch-action: none;
+}
+button:focus-visible .dot { outline: 2px solid var(--_marker-ink); outline-offset: 2px; }
+.dot {
+  box-sizing: border-box;
+  inline-size: 10px;
+  block-size: 10px;
+  border: 1.5px solid var(--_marker-ring);
+  border-radius: 50%;
+  background: var(--_marker-ink);
+  box-shadow: 0 0 3px 1px rgb(0 0 0 / 58%);
+}
+.label {
+  position: absolute;
+  inset-inline-start: var(--_label-offset);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  max-inline-size: min(18rem, 44vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--_marker-pill);
+  padding: 6px 12px;
+  color: var(--_marker-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 14%);
+}
+:host([label-side="left"]) .label {
+  inset-inline-start: auto;
+  inset-inline-end: var(--_label-offset);
+}
+.card {
+  position: absolute;
+  inset-block-end: calc(50% + 18px);
+  inset-inline-start: calc(50% + 24px);
+  box-sizing: border-box;
+  inline-size: min(300px, 70vw);
+  max-block-size: min(200px, 45vh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--_border);
+  border-radius: 12px;
+  background: var(--_surface);
+  color: var(--_foreground);
+  padding: 16px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  cursor: auto;
+}
+:host([card-side="left"]) .card {
+  inset-inline-start: auto;
+  inset-inline-end: calc(50% + 24px);
+}
+:host([placement="below"]) .card {
+  inset-block-end: auto;
+  inset-block-start: calc(50% + 18px);
+}
+.title { margin-bottom: 4px; font-size: 16px; font-weight: 500; line-height: 24px; }
+.description { color: var(--_muted); font-size: 14px; line-height: 20px; white-space: pre-wrap; }
+[hidden] { display: none; }
+`;

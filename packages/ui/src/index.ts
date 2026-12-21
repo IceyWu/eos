@@ -4,7 +4,7 @@ import { EosCarousel } from "./components/carousel";
 import { EosImage } from "./components/image";
 import { EosImageGroup, ImageGroup } from "./components/image-group";
 import { EosProgressBar } from "./components/progress-bar";
-import { EosScene, EosSceneItem } from "./components/scene";
+import { EosScene, EosSceneItem, EosSceneMarker } from "./components/scene";
 import { EosScrollbar } from "./components/scrollbar";
 import { EosSelect } from "./components/select";
 import { COMPONENT_CONFIG, type ComponentRegistration } from "./config";
@@ -34,6 +34,7 @@ export {
 	EosProgressBar,
 	EosScene,
 	EosSceneItem,
+	EosSceneMarker,
 	EosScrollbar,
 	EosSelect,
 	ImageGroup,
@@ -53,6 +54,7 @@ const COMPONENTS: ComponentRegistration[] = [
 	{ name: "select", component: EosSelect },
 	{ name: "scene", component: EosScene },
 	{ name: "scene-item", component: EosSceneItem },
+	{ name: "scene-marker", component: EosSceneMarker },
 ];
 
 /**

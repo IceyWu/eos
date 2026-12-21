@@ -46,3 +46,25 @@ import '@eosjs/ui/scene';
 | `z-index` | number | `1` | 定位项的叠放顺序 |
 
 定位项内按钮、链接等内容保留原生事件名称和事件对象。
+
+### `eos-scene-marker`
+
+将标记放在 `eos-scene-item` 中，提供 `label` 和可选的 `description`。宿主收到 `marker-activate` 时控制 `expanded`；可用 `label-side`、`card-side` 和 `placement` 调整方向。
+
+
+用 `slot="card-content"` 可替换默认的标题和说明，不传插槽时保持原样。
+
+```html
+<eos-scene-marker label="关于这张图" expanded>
+  <div slot="card-content">
+    <strong>拍摄笔记</strong>
+    <a href="/notes">查看原文</a>
+  </div>
+</eos-scene-marker>
+```
+
+如果点击只需要跳转，监听 `marker-activate` 并直接导航，不用设置 `expanded`：
+
+```js
+marker.addEventListener("marker-activate", () => location.assign("/notes"));
+```

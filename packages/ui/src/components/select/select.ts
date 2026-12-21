@@ -10,9 +10,7 @@ export interface EosSelectOption {
 
 export type EosSelectPlacement = "auto" | "top" | "right" | "bottom" | "left";
 export type EosSelectBoundary =
-	| Element
-	| Element[]
-	| { x: number; y: number; width: number; height: number };
+	Element | Element[] | { x: number; y: number; width: number; height: number };
 
 type FloatingSide = Exclude<EosSelectPlacement, "auto">;
 type PositionRect = {

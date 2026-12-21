@@ -129,7 +129,9 @@ class ImageLoader {
 			}
 
 			// 合并所有数据块
-			const blob = new Blob(chunks as BlobPart[]);
+			const blob = new Blob(chunks as BlobPart[], {
+				type: response.headers.get("content-type") ?? "",
+			});
 			const objectURL = URL.createObjectURL(blob);
 
 			// 创建图片对象
@@ -664,7 +666,11 @@ export class EosImage extends HTMLElementBase {
 				this.updateDisplay();
 				this.updateImageAttributes();
 				// 分发加载成功事件
-				const loadEvent = new Event("load", {
+				const loadEvent = new CustomEvent("load", {
+					detail: {
+						width: loadedImage.naturalWidth,
+						height: loadedImage.naturalHeight,
+					},
 					bubbles: true,
 					composed: true,
 				});
@@ -918,7 +924,7 @@ export class EosImage extends HTMLElementBase {
 		const crossorigin = this.getAttribute("crossorigin");
 
 		this.img.alt = alt ?? "";
-		this.img.crossOrigin = crossorigin ?? "";
+		this.img.setAttribute("crossorigin", crossorigin ?? "");
 
 		// 同时更新占位符图片的 alt
 		const placeholderImage = this.shadowRoot?.querySelector(

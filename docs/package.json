@@ -9,29 +9,29 @@
     "types:check": "react-router typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@react-router/node": "^8.5.1",
-    "cn": "^0.5.0",
-    "fumadocs-core": "16.17.9",
-    "fumadocs-mdx": "15.4.10",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@16.17.9",
-    "isbot": "^5.2.2",
-    "lucide-react": "^1.63.0",
+    "@react-router/node": "^8.5.5",
+    "cn": "^0.5.2",
+    "fumadocs-core": "17.0.2",
+    "fumadocs-mdx": "16.1.6",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@17.0.2",
+    "isbot": "^5.2.6",
+    "lucide-react": "^1.94.0",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.1"
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
-    "@react-router/dev": "^8.5.1",
-    "@tailwindcss/vite": "^4.3.3",
+    "@react-router/dev": "^8.5.5",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/prismjs": "^1.26.6",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "serve": "^14.2.6",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }

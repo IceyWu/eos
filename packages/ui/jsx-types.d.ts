@@ -1,11 +1,12 @@
 import type {
   EosButton,
-  EosCardStack,
   EosCarousel,
-  EosImage,
   EosImageGroup,
+  EosCardStack,
+  EosImage,
   EosProgressBar,
   EosSceneItem,
+  EosSceneMarker,
   EosScene,
   EosScrollbar,
   EosSelect,
@@ -91,8 +92,6 @@ export type EosButtonProps = {
   /**  */
   "aria-label"?: unknown | undefined;
   /**  */
-  undefined?: unknown | undefined;
-  /**  */
   "aria-keyshortcuts"?: unknown | undefined;
   /**  */
   "aria-pressed"?: unknown | undefined;
@@ -121,8 +120,6 @@ export type EosButtonProps = {
 export type EosButtonSolidJsProps = {
   /**  */
   "attr:aria-label"?: unknown | undefined;
-  /**  */
-  "prop:undefined"?: unknown | undefined;
   /**  */
   "attr:aria-keyshortcuts"?: unknown | undefined;
   /**  */
@@ -154,55 +151,9 @@ export type EosButtonSolidJsProps = {
   textContent?: string | number | undefined;
 };
 
-export type EosCardStackProps = {
-  /** Number of cards in the external data source */
-  "item-count"?: unknown | undefined;
-  /** Number of cards in the external data source */
-  undefined?: unknown | undefined;
-  /** Initial zero-based index */
-  "initial-index"?: unknown | undefined;
-  /** Wrap at either end */
-  loop?: unknown | undefined;
-  /**  */
-  itemCount?: EosCardStack["itemCount"] | undefined;
-  /**  */
-  initialIndex?: EosCardStack["initialIndex"] | undefined;
-  /**  */
-  renderItem?: EosCardStack["renderItem"] | undefined;
-
-  /** detail: { currentIndex, previousIndex } */
-  onchange?: ((e: CustomEvent) => void) | undefined;
-};
-
-export type EosCardStackSolidJsProps = {
-  /** Number of cards in the external data source */
-  "attr:item-count"?: unknown | undefined;
-  /** Number of cards in the external data source */
-  "prop:undefined"?: unknown | undefined;
-  /** Initial zero-based index */
-  "attr:initial-index"?: unknown | undefined;
-  /** Wrap at either end */
-  "bool:loop"?: unknown | undefined;
-  /**  */
-  "prop:itemCount"?: EosCardStack["itemCount"] | undefined;
-  /**  */
-  "prop:initialIndex"?: EosCardStack["initialIndex"] | undefined;
-  /**  */
-  "prop:renderItem"?: EosCardStack["renderItem"] | undefined;
-  /** detail: { currentIndex, previousIndex } */
-  "on:change"?: ((e: CustomEvent) => void) | undefined;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string | undefined;
-  /** Set the textContent of the element */
-  textContent?: string | number | undefined;
-};
-
 export type EosCarouselProps = {
   /**  */
   autoplay?: unknown | undefined;
-  /**  */
-  undefined?: unknown | undefined;
   /**  */
   interval?: unknown | undefined;
   /**  */
@@ -238,8 +189,6 @@ export type EosCarouselSolidJsProps = {
   /**  */
   "attr:autoplay"?: unknown | undefined;
   /**  */
-  "prop:undefined"?: unknown | undefined;
-  /**  */
   "attr:interval"?: unknown | undefined;
   /**  */
   "attr:loop"?: unknown | undefined;
@@ -274,11 +223,81 @@ export type EosCarouselSolidJsProps = {
   textContent?: string | number | undefined;
 };
 
+export type EosImageGroupProps = {
+  /**  */
+  items?: unknown | undefined;
+  /**  */
+  layout?: unknown | undefined;
+  /**  */
+  "max-visible"?: unknown | undefined;
+  /**  */
+  maxVisible?: EosImageGroup["maxVisible"] | undefined;
+
+  /**  */
+  "onimage-click"?: ((e: CustomEvent) => void) | undefined;
+};
+
+export type EosImageGroupSolidJsProps = {
+  /**  */
+  "attr:items"?: unknown | undefined;
+  /**  */
+  "attr:layout"?: unknown | undefined;
+  /**  */
+  "attr:max-visible"?: unknown | undefined;
+  /**  */
+  "prop:maxVisible"?: EosImageGroup["maxVisible"] | undefined;
+  /**  */
+  "on:image-click"?: ((e: CustomEvent) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
+export type EosCardStackProps = {
+  /** Number of cards in the external data source */
+  "item-count"?: unknown | undefined;
+  /** Initial zero-based index */
+  "initial-index"?: unknown | undefined;
+  /** Wrap at either end */
+  loop?: unknown | undefined;
+  /**  */
+  itemCount?: EosCardStack["itemCount"] | undefined;
+  /**  */
+  initialIndex?: EosCardStack["initialIndex"] | undefined;
+  /**  */
+  renderItem?: EosCardStack["renderItem"] | undefined;
+
+  /** detail: { currentIndex, previousIndex } */
+  onchange?: ((e: CustomEvent) => void) | undefined;
+};
+
+export type EosCardStackSolidJsProps = {
+  /** Number of cards in the external data source */
+  "attr:item-count"?: unknown | undefined;
+  /** Initial zero-based index */
+  "attr:initial-index"?: unknown | undefined;
+  /** Wrap at either end */
+  "bool:loop"?: unknown | undefined;
+  /**  */
+  "prop:itemCount"?: EosCardStack["itemCount"] | undefined;
+  /**  */
+  "prop:initialIndex"?: EosCardStack["initialIndex"] | undefined;
+  /**  */
+  "prop:renderItem"?: EosCardStack["renderItem"] | undefined;
+  /** detail: { currentIndex, previousIndex } */
+  "on:change"?: ((e: CustomEvent) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type EosImageProps = {
   /**  */
   src?: unknown | undefined;
-  /**  */
-  undefined?: unknown | undefined;
   /**  */
   "src-type"?: unknown | undefined;
   /**  */
@@ -314,8 +333,6 @@ export type EosImageSolidJsProps = {
   /**  */
   "attr:src"?: unknown | undefined;
   /**  */
-  "prop:undefined"?: unknown | undefined;
-  /**  */
   "attr:src-type"?: unknown | undefined;
   /**  */
   "attr:alt"?: unknown | undefined;
@@ -350,47 +367,9 @@ export type EosImageSolidJsProps = {
   textContent?: string | number | undefined;
 };
 
-export type EosImageGroupProps = {
-  /**  */
-  items?: unknown | undefined;
-  /**  */
-  undefined?: unknown | undefined;
-  /**  */
-  layout?: unknown | undefined;
-  /**  */
-  "max-visible"?: unknown | undefined;
-  /**  */
-  maxVisible?: EosImageGroup["maxVisible"] | undefined;
-
-  /**  */
-  "onimage-click"?: ((e: CustomEvent) => void) | undefined;
-};
-
-export type EosImageGroupSolidJsProps = {
-  /**  */
-  "attr:items"?: unknown | undefined;
-  /**  */
-  "prop:undefined"?: unknown | undefined;
-  /**  */
-  "attr:layout"?: unknown | undefined;
-  /**  */
-  "attr:max-visible"?: unknown | undefined;
-  /**  */
-  "prop:maxVisible"?: EosImageGroup["maxVisible"] | undefined;
-  /**  */
-  "on:image-click"?: ((e: CustomEvent) => void) | undefined;
-
-  /** Set the innerHTML of the element */
-  innerHTML?: string | undefined;
-  /** Set the textContent of the element */
-  textContent?: string | number | undefined;
-};
-
 export type EosProgressBarProps = {
   /**  */
   total?: unknown | undefined;
-  /**  */
-  undefined?: unknown | undefined;
   /**  */
   current?: unknown | undefined;
   /**  */
@@ -413,8 +392,6 @@ export type EosProgressBarProps = {
 export type EosProgressBarSolidJsProps = {
   /**  */
   "attr:total"?: unknown | undefined;
-  /**  */
-  "prop:undefined"?: unknown | undefined;
   /**  */
   "attr:current"?: unknown | undefined;
   /**  */
@@ -441,8 +418,6 @@ export type EosProgressBarSolidJsProps = {
 export type EosSceneItemProps = {
   /** Normalized horizontal scene coordinate from 0 to 1. */
   x?: unknown | undefined;
-  /** Normalized horizontal scene coordinate from 0 to 1. */
-  undefined?: unknown | undefined;
   /** Normalized vertical scene coordinate from 0 to 1. */
   y?: unknown | undefined;
   /** Stacking order among scene items. */
@@ -454,8 +429,6 @@ export type EosSceneItemProps = {
 export type EosSceneItemSolidJsProps = {
   /** Normalized horizontal scene coordinate from 0 to 1. */
   "attr:x"?: unknown | undefined;
-  /** Normalized horizontal scene coordinate from 0 to 1. */
-  "prop:undefined"?: unknown | undefined;
   /** Normalized vertical scene coordinate from 0 to 1. */
   "attr:y"?: unknown | undefined;
   /** Stacking order among scene items. */
@@ -469,18 +442,54 @@ export type EosSceneItemSolidJsProps = {
   textContent?: string | number | undefined;
 };
 
+export type EosSceneMarkerProps = {
+  /** Name shown beside the marker. */
+  label?: unknown | undefined;
+  /** Optional detail shown when expanded. */
+  description?: unknown | undefined;
+  /** Whether the detail is visible. */
+  expanded?: unknown | undefined;
+  /** Place the label on the left or right. */
+  "label-side"?: unknown | undefined;
+  /** Align the detail card to the left or right. */
+  "card-side"?: unknown | undefined;
+  /** Place the detail card above or below the point. */
+  placement?: unknown | undefined;
+
+  /** The marker button was activated. */
+  "onmarker-activate"?: ((e: CustomEvent) => void) | undefined;
+};
+
+export type EosSceneMarkerSolidJsProps = {
+  /** Name shown beside the marker. */
+  "attr:label"?: unknown | undefined;
+  /** Optional detail shown when expanded. */
+  "attr:description"?: unknown | undefined;
+  /** Whether the detail is visible. */
+  "bool:expanded"?: unknown | undefined;
+  /** Place the label on the left or right. */
+  "attr:label-side"?: unknown | undefined;
+  /** Align the detail card to the left or right. */
+  "attr:card-side"?: unknown | undefined;
+  /** Place the detail card above or below the point. */
+  "attr:placement"?: unknown | undefined;
+  /** The marker button was activated. */
+  "on:marker-activate"?: ((e: CustomEvent) => void) | undefined;
+
+  /** Set the innerHTML of the element */
+  innerHTML?: string | undefined;
+  /** Set the textContent of the element */
+  textContent?: string | number | undefined;
+};
+
 export type EosSceneProps = {
   /** Accessible name for the scene content. */
   "aria-label"?: unknown | undefined;
-  /** Accessible name for the scene content. */
-  undefined?: unknown | undefined;
 };
 
 export type EosSceneSolidJsProps = {
   /** Accessible name for the scene content. */
   "attr:aria-label"?: unknown | undefined;
-  /** Accessible name for the scene content. */
-  "prop:undefined"?: unknown | undefined;
 
   /** Set the innerHTML of the element */
   innerHTML?: string | undefined;
@@ -491,8 +500,6 @@ export type EosSceneSolidJsProps = {
 export type EosScrollbarProps = {
   /**  */
   direction?: unknown | undefined;
-  /**  */
-  undefined?: unknown | undefined;
   /**  */
   "auto-hide"?: unknown | undefined;
   /**  */
@@ -519,8 +526,6 @@ export type EosScrollbarProps = {
 export type EosScrollbarSolidJsProps = {
   /**  */
   "attr:direction"?: unknown | undefined;
-  /**  */
-  "prop:undefined"?: unknown | undefined;
   /**  */
   "attr:auto-hide"?: unknown | undefined;
   /**  */
@@ -552,8 +557,6 @@ export type EosSelectProps = {
   /**  */
   value?: unknown | undefined;
   /**  */
-  undefined?: unknown | undefined;
-  /**  */
   open?: unknown | undefined;
   /**  */
   disabled?: unknown | undefined;
@@ -577,8 +580,6 @@ export type EosSelectProps = {
 export type EosSelectSolidJsProps = {
   /**  */
   "attr:value"?: unknown | undefined;
-  /**  */
-  "prop:undefined"?: unknown | undefined;
   /**  */
   "attr:open"?: unknown | undefined;
   /**  */
@@ -629,43 +630,6 @@ export type CustomElements = {
    * - `loading`: undefined (property only)
    */
   "eos-button": Partial<EosButtonProps & BaseProps<EosButton> & BaseEvents>;
-
-  /**
-   * A swipeable, bounded-DOM stack of cards. Set `itemCount` and `renderItem` after
-   * creating the element; three cards rest in the stack, with one extra card
-   * mounted briefly while a new neighbour is revealed.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `item-count`/`undefined`: Number of cards in the external data source
-   * - `initial-index`/`undefined`: Initial zero-based index
-   * - `loop`/`undefined`: Wrap at either end
-   * - `itemCount`: undefined (property only)
-   * - `initialIndex`: undefined (property only)
-   * - `loop`: undefined (property only)
-   * - `currentIndex`: undefined (property only) (readonly)
-   * - `renderItem`: undefined (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `change`: detail: { currentIndex, previousIndex }
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `refresh() => void`: Rebuild the visible window after an external item changes.
-   * - `next() => void`: undefined
-   * - `prev() => void`: undefined
-   * - `goTo(index: number) => void`: Adjacent moves animate; distant jumps replace the visible window directly.
-   */
-  "eos-card-stack": Partial<
-    EosCardStackProps & BaseProps<EosCardStack> & BaseEvents
-  >;
 
   /**
    *
@@ -726,6 +690,67 @@ export type CustomElements = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `items`/`undefined`: undefined
+   * - `layout`/`undefined`: undefined
+   * - `max-visible`/`undefined`: undefined
+   * - `items`: undefined (property only)
+   * - `layout`: undefined (property only)
+   * - `maxVisible`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `image-click`: undefined
+   */
+  "eos-image-group": Partial<
+    EosImageGroupProps & BaseProps<EosImageGroup> & BaseEvents
+  >;
+
+  /**
+   * A swipeable, bounded-DOM stack of cards. Set `itemCount` and `renderItem` after
+   * creating the element; three cards rest in the stack, with one extra card
+   * mounted briefly while a new neighbour is revealed.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `item-count`/`undefined`: Number of cards in the external data source
+   * - `initial-index`/`undefined`: Initial zero-based index
+   * - `loop`/`undefined`: Wrap at either end
+   * - `itemCount`: undefined (property only)
+   * - `initialIndex`: undefined (property only)
+   * - `loop`: undefined (property only)
+   * - `currentIndex`: undefined (property only) (readonly)
+   * - `renderItem`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: detail: { currentIndex, previousIndex }
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `refresh() => void`: Rebuild the visible window after an external item changes.
+   * - `next() => void`: undefined
+   * - `prev() => void`: undefined
+   * - `goTo(index: number) => void`: Adjacent moves animate; distant jumps replace the visible window directly.
+   */
+  "eos-card-stack": Partial<
+    EosCardStackProps & BaseProps<EosCardStack> & BaseEvents
+  >;
+
+  /**
+   *
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
    * - `src`/`undefined`: undefined
    * - `src-type`/`undefined`: undefined
    * - `alt`/`undefined`: undefined
@@ -748,30 +773,6 @@ export type CustomElements = {
    * - `blurhash-error`: undefined
    */
   "eos-image": Partial<EosImageProps & BaseProps<EosImage> & BaseEvents>;
-
-  /**
-   *
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `items`/`undefined`: undefined
-   * - `layout`/`undefined`: undefined
-   * - `max-visible`/`undefined`: undefined
-   * - `items`: undefined (property only)
-   * - `layout`: undefined (property only)
-   * - `maxVisible`: undefined (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `image-click`: undefined
-   */
-  "eos-image-group": Partial<
-    EosImageGroupProps & BaseProps<EosImageGroup> & BaseEvents
-  >;
 
   /**
    *
@@ -836,6 +837,37 @@ export type CustomElements = {
    */
   "eos-scene-item": Partial<
     EosSceneItemProps & BaseProps<EosSceneItem> & BaseEvents
+  >;
+
+  /**
+   *
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`/`undefined`: Name shown beside the marker.
+   * - `description`/`undefined`: Optional detail shown when expanded.
+   * - `expanded`/`undefined`: Whether the detail is visible.
+   * - `label-side`/`undefined`: Place the label on the left or right.
+   * - `card-side`/`undefined`: Align the detail card to the left or right.
+   * - `placement`/`undefined`: Place the detail card above or below the point.
+   * - `expanded`: Whether the detail is visible. The caller controls this state. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `marker-activate`: The marker button was activated.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `card-content`: Custom content replacing the default title and description.
+   */
+  "eos-scene-marker": Partial<
+    EosSceneMarkerProps & BaseProps<EosSceneMarker> & BaseEvents
   >;
 
   /**
@@ -956,46 +988,6 @@ export type CustomElementsSolidJs = {
   >;
 
   /**
-   * A swipeable, bounded-DOM stack of cards. Set `itemCount` and `renderItem` after
-   * creating the element; three cards rest in the stack, with one extra card
-   * mounted briefly while a new neighbour is revealed.
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `item-count`/`undefined`: Number of cards in the external data source
-   * - `initial-index`/`undefined`: Initial zero-based index
-   * - `loop`/`undefined`: Wrap at either end
-   * - `itemCount`: undefined (property only)
-   * - `initialIndex`: undefined (property only)
-   * - `loop`: undefined (property only)
-   * - `currentIndex`: undefined (property only) (readonly)
-   * - `renderItem`: undefined (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `change`: detail: { currentIndex, previousIndex }
-   *
-   * ## Methods
-   *
-   * Methods that can be called to access component functionality.
-   *
-   * - `refresh() => void`: Rebuild the visible window after an external item changes.
-   * - `next() => void`: undefined
-   * - `prev() => void`: undefined
-   * - `goTo(index: number) => void`: Adjacent moves animate; distant jumps replace the visible window directly.
-   */
-  "eos-card-stack": Partial<
-    EosCardStackProps &
-      EosCardStackSolidJsProps &
-      BaseProps<EosCardStack> &
-      BaseEvents
-  >;
-
-  /**
    *
    *
    * ## Attributes & Properties
@@ -1057,6 +1049,73 @@ export type CustomElementsSolidJs = {
    *
    * Component attributes and properties that can be applied to the element or by using JavaScript.
    *
+   * - `items`/`undefined`: undefined
+   * - `layout`/`undefined`: undefined
+   * - `max-visible`/`undefined`: undefined
+   * - `items`: undefined (property only)
+   * - `layout`: undefined (property only)
+   * - `maxVisible`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `image-click`: undefined
+   */
+  "eos-image-group": Partial<
+    EosImageGroupProps &
+      EosImageGroupSolidJsProps &
+      BaseProps<EosImageGroup> &
+      BaseEvents
+  >;
+
+  /**
+   * A swipeable, bounded-DOM stack of cards. Set `itemCount` and `renderItem` after
+   * creating the element; three cards rest in the stack, with one extra card
+   * mounted briefly while a new neighbour is revealed.
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `item-count`/`undefined`: Number of cards in the external data source
+   * - `initial-index`/`undefined`: Initial zero-based index
+   * - `loop`/`undefined`: Wrap at either end
+   * - `itemCount`: undefined (property only)
+   * - `initialIndex`: undefined (property only)
+   * - `loop`: undefined (property only)
+   * - `currentIndex`: undefined (property only) (readonly)
+   * - `renderItem`: undefined (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `change`: detail: { currentIndex, previousIndex }
+   *
+   * ## Methods
+   *
+   * Methods that can be called to access component functionality.
+   *
+   * - `refresh() => void`: Rebuild the visible window after an external item changes.
+   * - `next() => void`: undefined
+   * - `prev() => void`: undefined
+   * - `goTo(index: number) => void`: Adjacent moves animate; distant jumps replace the visible window directly.
+   */
+  "eos-card-stack": Partial<
+    EosCardStackProps &
+      EosCardStackSolidJsProps &
+      BaseProps<EosCardStack> &
+      BaseEvents
+  >;
+
+  /**
+   *
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
    * - `src`/`undefined`: undefined
    * - `src-type`/`undefined`: undefined
    * - `alt`/`undefined`: undefined
@@ -1080,33 +1139,6 @@ export type CustomElementsSolidJs = {
    */
   "eos-image": Partial<
     EosImageProps & EosImageSolidJsProps & BaseProps<EosImage> & BaseEvents
-  >;
-
-  /**
-   *
-   *
-   * ## Attributes & Properties
-   *
-   * Component attributes and properties that can be applied to the element or by using JavaScript.
-   *
-   * - `items`/`undefined`: undefined
-   * - `layout`/`undefined`: undefined
-   * - `max-visible`/`undefined`: undefined
-   * - `items`: undefined (property only)
-   * - `layout`: undefined (property only)
-   * - `maxVisible`: undefined (property only)
-   *
-   * ## Events
-   *
-   * Events that will be emitted by the component.
-   *
-   * - `image-click`: undefined
-   */
-  "eos-image-group": Partial<
-    EosImageGroupProps &
-      EosImageGroupSolidJsProps &
-      BaseProps<EosImageGroup> &
-      BaseEvents
   >;
 
   /**
@@ -1177,6 +1209,40 @@ export type CustomElementsSolidJs = {
     EosSceneItemProps &
       EosSceneItemSolidJsProps &
       BaseProps<EosSceneItem> &
+      BaseEvents
+  >;
+
+  /**
+   *
+   *
+   * ## Attributes & Properties
+   *
+   * Component attributes and properties that can be applied to the element or by using JavaScript.
+   *
+   * - `label`/`undefined`: Name shown beside the marker.
+   * - `description`/`undefined`: Optional detail shown when expanded.
+   * - `expanded`/`undefined`: Whether the detail is visible.
+   * - `label-side`/`undefined`: Place the label on the left or right.
+   * - `card-side`/`undefined`: Align the detail card to the left or right.
+   * - `placement`/`undefined`: Place the detail card above or below the point.
+   * - `expanded`: Whether the detail is visible. The caller controls this state. (property only)
+   *
+   * ## Events
+   *
+   * Events that will be emitted by the component.
+   *
+   * - `marker-activate`: The marker button was activated.
+   *
+   * ## Slots
+   *
+   * Areas where markup can be added to the component.
+   *
+   * - `card-content`: Custom content replacing the default title and description.
+   */
+  "eos-scene-marker": Partial<
+    EosSceneMarkerProps &
+      EosSceneMarkerSolidJsProps &
+      BaseProps<EosSceneMarker> &
       BaseEvents
   >;
 

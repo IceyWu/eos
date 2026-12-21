@@ -46,3 +46,25 @@ The scene also supports `--eos-scene-aspect-ratio` (default `16 / 9`) and `--eos
 | `z-index` | number | `1` | Stacking order among scene items |
 
 Native events from buttons, links, and other slotted content keep their original event names and objects.
+
+### `eos-scene-marker`
+
+Place this marker inside `eos-scene-item`. Provide `label` and an optional `description`. The host controls the `expanded` state in response to `marker-activate`; `label-side`, `card-side`, and `placement` set the direction when needed.
+
+
+Use `slot="card-content"` to replace the default title and description with your own elements. With no slot content, the existing plain-text card is unchanged.
+
+```html
+<eos-scene-marker label="About this photo" expanded>
+  <div slot="card-content">
+    <strong>Field notes</strong>
+    <a href="/notes">Read the field notes</a>
+  </div>
+</eos-scene-marker>
+```
+
+To navigate without opening a card, handle `marker-activate` without setting `expanded`:
+
+```js
+marker.addEventListener("marker-activate", () => location.assign("/notes"));
+```

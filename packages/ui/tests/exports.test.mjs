@@ -9,7 +9,7 @@ import { rollup } from "rollup";
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
 const components = readdirSync(new URL("../src/components/", import.meta.url));
-const dependencies = { carousel: ["progress-bar"], "image-group": ["image"], scene: ["scene-item"] };
+const dependencies = { carousel: ["progress-bar"], "image-group": ["image"], scene: ["scene-item", "scene-marker"] };
 const classes = {
 	button: "EosButton",
 	"card-stack": "EosCardStack",
@@ -55,10 +55,11 @@ for (const name of components) {
 const entry = await import('@eosjs/ui/${name}');
 assert.deepEqual([...registered.keys()].sort(), ${JSON.stringify([name, ...(dependencies[name] ?? [])].map((item) => `eos-${item}`).sort())});
 assert.equal(registered.get('eos-${name}'), entry.${classes[name]});
+${name === "scene" ? "assert.equal(registered.get('eos-scene-marker'), entry.EosSceneMarker);" : ""}
 const root = await import('@eosjs/ui');
 root.registerComponents();
 assert.equal(root.${classes[name]}, entry.${classes[name]});
-assert.equal(registered.size, ${components.length + 1});
+assert.equal(registered.size, ${components.length + 2});
 `);
 	});
 	test(`${name}: side-effect-only import survives consumer bundling`, async () => {

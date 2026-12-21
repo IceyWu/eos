@@ -163,6 +163,808 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/carousel/carousel.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "EosCarousel",
+          "members": [
+            {
+              "kind": "field",
+              "name": "currentIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "totalSlides",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "isPlaying",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "autoplayTimer",
+              "type": {
+                "text": "number | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "motionPreference",
+              "type": {
+                "text": "MediaQueryList | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "touchStartX",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "touchEndX",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "isTransitioning",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "keydownHandler",
+              "type": {
+                "text": "((e: KeyboardEvent) => void) | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "touchStartHandler",
+              "type": {
+                "text": "((e: Event) => void) | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "touchEndHandler",
+              "type": {
+                "text": "((e: Event) => void) | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "progressCallback",
+              "type": {
+                "text": "(() => void) | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "boundClickSlides",
+              "privacy": "private",
+              "default": "new WeakSet<Element>()"
+            },
+            {
+              "kind": "field",
+              "name": "progressBar",
+              "type": {
+                "text": "| import(\"../progress-bar/progress-bar\").EosProgressBar\r\n\t\t| null"
+              },
+              "privacy": "private",
+              "description": "获取内部 eos-progress-bar 实例",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "isVirtualMode",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "当前是否处于虚拟渲染模式"
+            },
+            {
+              "kind": "field",
+              "name": "virtualDivs",
+              "type": {
+                "text": "Array<{ el: HTMLElement; pos: number }>"
+              },
+              "privacy": "private",
+              "default": "[]",
+              "description": "三个可复用的 DOM 节点，pos: -1=prev / 0=current / 1=next"
+            },
+            {
+              "kind": "field",
+              "name": "autoplay",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "interval",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loop",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "showNavigation",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "initialIndex",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "indicatorPosition",
+              "type": {
+                "text": "\"top\" | \"bottom\" | \"left\" | \"right\""
+              }
+            },
+            {
+              "kind": "field",
+              "name": "indicatorStyle",
+              "type": {
+                "text": "\"default\" | \"dots\" | \"tiktok\""
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setupSlotListener",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "triggerSlideActiveEvent",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setupSlideClickListeners",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleMotionPreferenceChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "render",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setupEventListeners",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleTouchStart",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "TouchEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleTouchEnd",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "TouchEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateSlideCount",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "hideControls",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "updateSlidePosition",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "virtualThreshold",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "读取 virtual-threshold 属性，默认 8",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "evaluateVirtualMode",
+              "privacy": "private",
+              "description": "根据当前 slide 数与 threshold 决定是否启用虚拟三槽模式。\r\n启用时在 host 元素挂载 data-virtual 属性（触发 CSS 切换），\r\n关闭时摘除该属性并清空槽位缓存。"
+            },
+            {
+              "kind": "method",
+              "name": "initVirtualDivs",
+              "privacy": "private",
+              "description": "初始化三个复用 DOM 槽位，使用 cloneNode(true) 从 slot 拷贝真实元素。\r\n支持任意内容：img / video / 自定义 HTML，无需特殊配置。\r\n若 slot 尚未完成分配（assignedElements 为空），延迟一帧重试。"
+            },
+            {
+              "kind": "method",
+              "name": "fillVirtualSlot",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "将 slot 中第 index 个元素克隆（深复制）到目标虚拟槽位 div 内。\r\ncloneNode(true) 保留完整 DOM 结构及内联事件，适配图片/视频/任意内容。\r\n激活懒加载：把克隆节点内 data-src 赋给 src，只在真正展示时才触发加载。"
+            },
+            {
+              "kind": "method",
+              "name": "goToVirtual",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "newIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "previousIndex",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "三槽位切换动画（核心虚拟化逻辑）。\r\n只有 3 个真实 DOM 节点在循环复用，无论数据量多大 DOM 规模恒定。"
+            },
+            {
+              "kind": "method",
+              "name": "renderProgressBar",
+              "privacy": "private",
+              "description": "渲染进度条（增量更新）\r\n仅在 segment 数量变化时重建 DOM，其余情况只修改 class，避免不必要的回流"
+            },
+            {
+              "kind": "method",
+              "name": "updateNavigationButtons",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "cleanup",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "next"
+            },
+            {
+              "kind": "method",
+              "name": "prev"
+            },
+            {
+              "kind": "method",
+              "name": "goTo",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "play"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleNextSlide",
+              "privacy": "private",
+              "description": "调度下一次自动切换"
+            },
+            {
+              "kind": "method",
+              "name": "clearAutoplayTimer",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setSlideLoading",
+              "parameters": [
+                {
+                  "name": "loading",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "设置当前 slide 为加载中状态（波纹动画）\r\n调用 startSlideProgress 时会自动结束加载状态"
+            },
+            {
+              "kind": "method",
+              "name": "startSlideProgress",
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "{ duration?: number; onComplete?: () => void }"
+                  }
+                },
+                {
+                  "description": "持续时间（毫秒），默认使用 interval",
+                  "name": "options.duration"
+                },
+                {
+                  "description": "完成回调函数",
+                  "name": "options.onComplete"
+                }
+              ],
+              "description": "开始当前 slide 的进度倒计时"
+            },
+            {
+              "kind": "method",
+              "name": "stopSlideProgress"
+            },
+            {
+              "kind": "method",
+              "name": "pauseSlideProgress",
+              "description": "暂停当前 slide 的进度并保留已完成的进度"
+            },
+            {
+              "kind": "method",
+              "name": "resumeSlideProgress",
+              "description": "恢复当前 slide 从暂停位置继续进度"
+            },
+            {
+              "kind": "method",
+              "name": "pause"
+            },
+            {
+              "kind": "method",
+              "name": "updateProgress",
+              "parameters": [
+                {
+                  "name": "progress",
+                  "type": {
+                    "text": "number"
+                  },
+                  "description": "进度值 0-100"
+                }
+              ],
+              "description": "手动同步进度显示（用于视频播放进度）"
+            }
+          ],
+          "events": [
+            {
+              "name": "slide-active",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "slide-click",
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "autoplay"
+            },
+            {
+              "name": "interval"
+            },
+            {
+              "name": "loop"
+            },
+            {
+              "name": "show-navigation"
+            },
+            {
+              "name": "initial-index"
+            },
+            {
+              "name": "indicator-position"
+            },
+            {
+              "name": "indicator-style"
+            },
+            {
+              "name": "virtual-threshold"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/carousel/carousel.ts"
+          },
+          "tagName": "eos-carousel",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EosCarousel",
+          "declaration": {
+            "name": "EosCarousel",
+            "module": "src/components/carousel/carousel.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/carousel/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EosCarousel",
+          "declaration": {
+            "name": "EosCarousel",
+            "module": "./carousel"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/image-group/api.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "ImageGroup",
+          "return": {
+            "type": {
+              "text": "null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "_props",
+              "type": {
+                "text": "ImageGroupProps"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ImageGroup",
+          "declaration": {
+            "name": "ImageGroup",
+            "module": "src/components/image-group/api.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/image-group/image-group.css.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "IMAGE_GROUP_STYLES",
+          "default": "` ${EOS_THEME_TOKENS} :host { display: block; width: 100%; } :host([hidden]) { display: none; } .group { display: grid; gap: var(--eos-image-group-gap, 4px); aspect-ratio: var(--eos-image-group-columns) / var(--eos-image-group-aspect-rows); width: 100%; overflow: hidden; border-radius: var(--eos-image-group-radius, 5px); } .group.grid, .group.pair { grid-template-columns: repeat(var(--eos-image-group-columns), minmax(0, 1fr)); grid-template-rows: repeat(var(--eos-image-group-rows), minmax(0, 1fr)); } .group.grid[data-columns=\"3\"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } .group.grid[data-columns=\"3\"] .tile { grid-column: span 2; } .group.grid[data-columns=\"3\"][data-remainder=\"1\"] .tile:last-child { grid-column: 3 / 5; } .group.grid[data-columns=\"3\"][data-remainder=\"2\"] .tile:nth-last-child(2) { grid-column: 2 / 4; } .group.grid[data-columns=\"3\"][data-remainder=\"2\"] .tile:last-child { grid-column: 4 / 6; } .group.pair[data-remainder=\"1\"] .tile:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; } .group.featured { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--eos-image-group-rows), minmax(0, 1fr)); } .group.featured[data-count=\"1\"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); } .group.featured[data-count=\"2\"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); } .group.featured[data-count=\"3\"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .group.featured[data-count]:not([data-count=\"1\"]):not([data-count=\"2\"]) .tile:first-child { grid-row: 1 / -1; } .group.featured[data-featured-remainder=\"1\"]:not([data-count=\"2\"]) .tile:last-child { grid-column: 2 / 4; } .tile { position: relative; isolation: isolate; box-sizing: border-box; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border: 0; border-radius: var(--eos-image-group-radius, 5px); padding: 0; background: var(--eos-color-surface-secondary); color: var(--eos-color-foreground); cursor: pointer; } .tile.has-overflow::before { position: absolute; z-index: 2; inset: 0; border-radius: inherit; background: var(--eos-image-group-overlay, rgb(0 0 0 / 32%)); content: \"\"; pointer-events: none; } .tile::after { position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--eos-image-group-border, rgb(0 0 0 / 10%)); content: \"\"; pointer-events: none; } .tile eos-image { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; --eos-image-radius: var(--eos-image-group-radius, 5px); transition: transform 150ms cubic-bezier(0.2, 0, 0, 1); } .tile:hover eos-image { transform: scale(1.03); } .tile:focus-visible { z-index: 1; outline: 2px solid var(--eos-color-focus-ring); outline-offset: -2px; } .count { position: absolute; z-index: 4; inset-block-start: 50%; inset-inline-start: 50%; min-width: 36px; transform: translate(-50%, -50%); padding: 3px 10px; border-radius: 999px; background: var(--eos-image-group-count-background, var(--eos-color-surface)); color: var(--eos-image-group-count-foreground, var(--eos-color-foreground)); box-shadow: 0 1px 4px var(--eos-image-group-count-shadow, rgb(0 0 0 / 18%)); font: 600 13px/18px var(--eos-font-family); text-align: center; white-space: nowrap; pointer-events: none; } @media (prefers-reduced-motion: reduce) { .tile eos-image { transition: none; } } `"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "IMAGE_GROUP_STYLES",
+          "declaration": {
+            "name": "IMAGE_GROUP_STYLES",
+            "module": "src/components/image-group/image-group.css.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/image-group/image-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "EosImageGroup",
+          "members": [
+            {
+              "kind": "field",
+              "name": "_items",
+              "type": {
+                "text": "EosImageGroupItem[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "_layout",
+              "type": {
+                "text": "EosImageGroupLayout"
+              },
+              "privacy": "private",
+              "default": "\"grid\""
+            },
+            {
+              "kind": "field",
+              "name": "_maxVisible",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "9"
+            },
+            {
+              "kind": "field",
+              "name": "themeObserver",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "renderQueued",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "items"
+            },
+            {
+              "kind": "field",
+              "name": "layout"
+            },
+            {
+              "kind": "field",
+              "name": "maxVisible"
+            },
+            {
+              "kind": "method",
+              "name": "readAttributes",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "syncTheme",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scheduleRender",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "setImageAttribute",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "image",
+                  "type": {
+                    "text": "Element"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "boolean | number | string | undefined"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getLayoutMetrics",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "itemCount",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "render",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "image-click",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "items"
+            },
+            {
+              "name": "layout"
+            },
+            {
+              "name": "max-visible"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/image-group/image-group.ts"
+          },
+          "tagName": "eos-image-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EosImageGroup",
+          "declaration": {
+            "name": "EosImageGroup",
+            "module": "src/components/image-group/image-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/image-group/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EosImageGroupItem",
+          "declaration": {
+            "name": "EosImageGroupItem",
+            "module": "./image-group"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "EosImageGroupLayout",
+          "declaration": {
+            "name": "EosImageGroupLayout",
+            "module": "./image-group"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "EosImageGroup",
+          "declaration": {
+            "name": "EosImageGroup",
+            "module": "./image-group"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "ImageGroup",
+          "declaration": {
+            "name": "EosImageGroup",
+            "module": "./image-group"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/card-stack/card-stack.css.ts",
       "declarations": [
         {
@@ -188,7 +990,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A swipeable, bounded-DOM stack of cards. Set `itemCount` and `renderItem` after\ncreating the element; three cards rest in the stack, with one extra card\nmounted briefly while a new neighbour is revealed.",
+          "description": "A swipeable, bounded-DOM stack of cards. Set `itemCount` and `renderItem` after\r\ncreating the element; three cards rest in the stack, with one extra card\r\nmounted briefly while a new neighbour is revealed.",
           "name": "EosCardStack",
           "members": [
             {
@@ -698,539 +1500,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/carousel/carousel.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "EosCarousel",
-          "members": [
-            {
-              "kind": "field",
-              "name": "currentIndex",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "totalSlides",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "isPlaying",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "autoplayTimer",
-              "type": {
-                "text": "number | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "touchStartX",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "touchEndX",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "0"
-            },
-            {
-              "kind": "field",
-              "name": "isTransitioning",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "keydownHandler",
-              "type": {
-                "text": "((e: KeyboardEvent) => void) | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "touchStartHandler",
-              "type": {
-                "text": "((e: Event) => void) | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "touchEndHandler",
-              "type": {
-                "text": "((e: Event) => void) | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "progressCallback",
-              "type": {
-                "text": "(() => void) | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
-              "name": "boundClickSlides",
-              "privacy": "private",
-              "default": "new WeakSet<Element>()"
-            },
-            {
-              "kind": "field",
-              "name": "progressBar",
-              "type": {
-                "text": "| import(\"../progress-bar/progress-bar\").EosProgressBar\n\t\t| null"
-              },
-              "privacy": "private",
-              "description": "获取内部 eos-progress-bar 实例",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "isVirtualMode",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "description": "当前是否处于虚拟渲染模式"
-            },
-            {
-              "kind": "field",
-              "name": "virtualDivs",
-              "type": {
-                "text": "Array<{ el: HTMLElement; pos: number }>"
-              },
-              "privacy": "private",
-              "default": "[]",
-              "description": "三个可复用的 DOM 节点，pos: -1=prev / 0=current / 1=next"
-            },
-            {
-              "kind": "field",
-              "name": "autoplay",
-              "type": {
-                "text": "boolean"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "interval",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "loop",
-              "type": {
-                "text": "boolean"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "showNavigation",
-              "type": {
-                "text": "boolean"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "initialIndex",
-              "type": {
-                "text": "number"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "indicatorPosition",
-              "type": {
-                "text": "\"top\" | \"bottom\" | \"left\" | \"right\""
-              }
-            },
-            {
-              "kind": "field",
-              "name": "indicatorStyle",
-              "type": {
-                "text": "\"default\" | \"dots\" | \"tiktok\""
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setupSlotListener",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "triggerSlideActiveEvent",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "setupSlideClickListeners",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "render",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "setupEventListeners",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "handleKeydown",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "KeyboardEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleTouchStart",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "TouchEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "handleTouchEnd",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "e",
-                  "type": {
-                    "text": "TouchEvent"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "updateSlideCount",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "hideControls",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "updateSlidePosition",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "virtualThreshold",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "description": "读取 virtual-threshold 属性，默认 8",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "evaluateVirtualMode",
-              "privacy": "private",
-              "description": "根据当前 slide 数与 threshold 决定是否启用虚拟三槽模式。\n启用时在 host 元素挂载 data-virtual 属性（触发 CSS 切换），\n关闭时摘除该属性并清空槽位缓存。"
-            },
-            {
-              "kind": "method",
-              "name": "initVirtualDivs",
-              "privacy": "private",
-              "description": "初始化三个复用 DOM 槽位，使用 cloneNode(true) 从 slot 拷贝真实元素。\n支持任意内容：img / video / 自定义 HTML，无需特殊配置。\n若 slot 尚未完成分配（assignedElements 为空），延迟一帧重试。"
-            },
-            {
-              "kind": "method",
-              "name": "fillVirtualSlot",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "将 slot 中第 index 个元素克隆（深复制）到目标虚拟槽位 div 内。\ncloneNode(true) 保留完整 DOM 结构及内联事件，适配图片/视频/任意内容。\n激活懒加载：把克隆节点内 data-src 赋给 src，只在真正展示时才触发加载。"
-            },
-            {
-              "kind": "method",
-              "name": "goToVirtual",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "newIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "previousIndex",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "三槽位切换动画（核心虚拟化逻辑）。\n只有 3 个真实 DOM 节点在循环复用，无论数据量多大 DOM 规模恒定。"
-            },
-            {
-              "kind": "method",
-              "name": "renderProgressBar",
-              "privacy": "private",
-              "description": "渲染进度条（增量更新）\n仅在 segment 数量变化时重建 DOM，其余情况只修改 class，避免不必要的回流"
-            },
-            {
-              "kind": "method",
-              "name": "updateNavigationButtons",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "cleanup",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "next"
-            },
-            {
-              "kind": "method",
-              "name": "prev"
-            },
-            {
-              "kind": "method",
-              "name": "goTo",
-              "parameters": [
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "play"
-            },
-            {
-              "kind": "method",
-              "name": "scheduleNextSlide",
-              "privacy": "private",
-              "description": "调度下一次自动切换"
-            },
-            {
-              "kind": "method",
-              "name": "clearAutoplayTimer",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "setSlideLoading",
-              "parameters": [
-                {
-                  "name": "loading",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "description": "设置当前 slide 为加载中状态（波纹动画）\n调用 startSlideProgress 时会自动结束加载状态"
-            },
-            {
-              "kind": "method",
-              "name": "startSlideProgress",
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "{ duration?: number; onComplete?: () => void }"
-                  }
-                },
-                {
-                  "description": "持续时间（毫秒），默认使用 interval",
-                  "name": "options.duration"
-                },
-                {
-                  "description": "完成回调函数",
-                  "name": "options.onComplete"
-                }
-              ],
-              "description": "开始当前 slide 的进度倒计时"
-            },
-            {
-              "kind": "method",
-              "name": "stopSlideProgress"
-            },
-            {
-              "kind": "method",
-              "name": "pauseSlideProgress",
-              "description": "暂停当前 slide 的进度并保留已完成的进度"
-            },
-            {
-              "kind": "method",
-              "name": "resumeSlideProgress",
-              "description": "恢复当前 slide 从暂停位置继续进度"
-            },
-            {
-              "kind": "method",
-              "name": "pause"
-            },
-            {
-              "kind": "method",
-              "name": "updateProgress",
-              "parameters": [
-                {
-                  "name": "progress",
-                  "type": {
-                    "text": "number"
-                  },
-                  "description": "进度值 0-100"
-                }
-              ],
-              "description": "手动同步进度显示（用于视频播放进度）"
-            }
-          ],
-          "events": [
-            {
-              "name": "slide-active",
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "name": "slide-click",
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "name": "change",
-              "type": {
-                "text": "CustomEvent"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "autoplay"
-            },
-            {
-              "name": "interval"
-            },
-            {
-              "name": "loop"
-            },
-            {
-              "name": "show-navigation"
-            },
-            {
-              "name": "initial-index"
-            },
-            {
-              "name": "indicator-position"
-            },
-            {
-              "name": "indicator-style"
-            },
-            {
-              "name": "virtual-threshold"
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElementBase",
-            "module": "src/components/carousel/carousel.ts"
-          },
-          "tagName": "eos-carousel",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "EosCarousel",
-          "declaration": {
-            "name": "EosCarousel",
-            "module": "src/components/carousel/carousel.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/carousel/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "EosCarousel",
-          "declaration": {
-            "name": "EosCarousel",
-            "module": "./carousel"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/image/image.css.ts",
       "declarations": [
         {
@@ -1561,261 +1830,6 @@
           "declaration": {
             "name": "EosImage",
             "module": "./image"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/image-group/api.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "ImageGroup",
-          "return": {
-            "type": {
-              "text": "null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "_props",
-              "type": {
-                "text": "ImageGroupProps"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "ImageGroup",
-          "declaration": {
-            "name": "ImageGroup",
-            "module": "src/components/image-group/api.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/image-group/image-group.css.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "IMAGE_GROUP_STYLES",
-          "default": "` ${EOS_THEME_TOKENS} :host { display: block; width: 100%; } :host([hidden]) { display: none; } .group { display: grid; gap: var(--eos-image-group-gap, 4px); aspect-ratio: var(--eos-image-group-columns) / var(--eos-image-group-aspect-rows); width: 100%; overflow: hidden; border-radius: var(--eos-image-group-radius, 5px); } .group.grid, .group.pair { grid-template-columns: repeat(var(--eos-image-group-columns), minmax(0, 1fr)); grid-template-rows: repeat(var(--eos-image-group-rows), minmax(0, 1fr)); } .group.grid[data-columns=\"3\"] { grid-template-columns: repeat(6, minmax(0, 1fr)); } .group.grid[data-columns=\"3\"] .tile { grid-column: span 2; } .group.grid[data-columns=\"3\"][data-remainder=\"1\"] .tile:last-child { grid-column: 3 / 5; } .group.grid[data-columns=\"3\"][data-remainder=\"2\"] .tile:nth-last-child(2) { grid-column: 2 / 4; } .group.grid[data-columns=\"3\"][data-remainder=\"2\"] .tile:last-child { grid-column: 4 / 6; } .group.pair[data-remainder=\"1\"] .tile:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; } .group.featured { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--eos-image-group-rows), minmax(0, 1fr)); } .group.featured[data-count=\"1\"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); } .group.featured[data-count=\"2\"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); } .group.featured[data-count=\"3\"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .group.featured[data-count]:not([data-count=\"1\"]):not([data-count=\"2\"]) .tile:first-child { grid-row: 1 / -1; } .group.featured[data-featured-remainder=\"1\"]:not([data-count=\"2\"]) .tile:last-child { grid-column: 2 / 4; } .tile { position: relative; isolation: isolate; box-sizing: border-box; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border: 0; border-radius: var(--eos-image-group-radius, 5px); padding: 0; background: var(--eos-color-surface-secondary); color: var(--eos-color-foreground); cursor: pointer; } .tile.has-overflow::before { position: absolute; z-index: 2; inset: 0; border-radius: inherit; background: var(--eos-image-group-overlay, rgb(0 0 0 / 32%)); content: \"\"; pointer-events: none; } .tile::after { position: absolute; z-index: 3; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--eos-image-group-border, rgb(0 0 0 / 10%)); content: \"\"; pointer-events: none; } .tile eos-image { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; --eos-image-radius: var(--eos-image-group-radius, 5px); transition: transform 150ms cubic-bezier(0.2, 0, 0, 1); } .tile:hover eos-image { transform: scale(1.03); } .tile:focus-visible { z-index: 1; outline: 2px solid var(--eos-color-focus-ring); outline-offset: -2px; } .count { position: absolute; z-index: 4; inset-block-start: 50%; inset-inline-start: 50%; min-width: 36px; transform: translate(-50%, -50%); padding: 3px 10px; border-radius: 999px; background: var(--eos-image-group-count-background, var(--eos-color-surface)); color: var(--eos-image-group-count-foreground, var(--eos-color-foreground)); box-shadow: 0 1px 4px var(--eos-image-group-count-shadow, rgb(0 0 0 / 18%)); font: 600 13px/18px var(--eos-font-family); text-align: center; white-space: nowrap; pointer-events: none; } @media (prefers-reduced-motion: reduce) { .tile eos-image { transition: none; } } `"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "IMAGE_GROUP_STYLES",
-          "declaration": {
-            "name": "IMAGE_GROUP_STYLES",
-            "module": "src/components/image-group/image-group.css.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/image-group/image-group.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "",
-          "name": "EosImageGroup",
-          "members": [
-            {
-              "kind": "field",
-              "name": "_items",
-              "type": {
-                "text": "EosImageGroupItem[]"
-              },
-              "privacy": "private",
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "_layout",
-              "type": {
-                "text": "EosImageGroupLayout"
-              },
-              "privacy": "private",
-              "default": "\"grid\""
-            },
-            {
-              "kind": "field",
-              "name": "_maxVisible",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "9"
-            },
-            {
-              "kind": "field",
-              "name": "themeObserver",
-              "type": {
-                "text": "MutationObserver | undefined"
-              },
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "renderQueued",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "items"
-            },
-            {
-              "kind": "field",
-              "name": "layout"
-            },
-            {
-              "kind": "field",
-              "name": "maxVisible"
-            },
-            {
-              "kind": "method",
-              "name": "readAttributes",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "syncTheme",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "scheduleRender",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "setImageAttribute",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "image",
-                  "type": {
-                    "text": "Element"
-                  }
-                },
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "boolean | number | string | undefined"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "getLayoutMetrics",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "itemCount",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "render",
-              "privacy": "private"
-            }
-          ],
-          "events": [
-            {
-              "name": "image-click",
-              "type": {
-                "text": "CustomEvent"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "items"
-            },
-            {
-              "name": "layout"
-            },
-            {
-              "name": "max-visible"
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElementBase",
-            "module": "src/components/image-group/image-group.ts"
-          },
-          "tagName": "eos-image-group",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "EosImageGroup",
-          "declaration": {
-            "name": "EosImageGroup",
-            "module": "src/components/image-group/image-group.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/image-group/index.ts",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "EosImageGroupItem",
-          "declaration": {
-            "name": "EosImageGroupItem",
-            "module": "./image-group"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "EosImageGroupLayout",
-          "declaration": {
-            "name": "EosImageGroupLayout",
-            "module": "./image-group"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "EosImageGroup",
-          "declaration": {
-            "name": "EosImageGroup",
-            "module": "./image-group"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "ImageGroup",
-          "declaration": {
-            "name": "EosImageGroup",
-            "module": "./image-group"
           }
         }
       ]
@@ -2388,6 +2402,14 @@
             "name": "EosSceneItem",
             "module": "./scene-item"
           }
+        },
+        {
+          "kind": "js",
+          "name": "EosSceneMarker",
+          "declaration": {
+            "name": "EosSceneMarker",
+            "module": "./scene-marker"
+          }
         }
       ]
     },
@@ -2494,6 +2516,107 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/scene/scene-marker.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "EosSceneMarker",
+          "slots": [
+            {
+              "description": "Custom content replacing the default title and description.",
+              "name": "card-content"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the detail is visible. The caller controls this state."
+            },
+            {
+              "kind": "method",
+              "name": "updateContent",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "name": "marker-activate",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The marker button was activated."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name shown beside the marker."
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Optional detail shown when expanded."
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the detail is visible."
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Place the label on the left or right.",
+              "name": "label-side"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Align the detail card to the left or right.",
+              "name": "card-side"
+            },
+            {
+              "type": {
+                "text": "string"
+              },
+              "description": "Place the detail card above or below the point.",
+              "name": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElementBase",
+            "module": "src/components/scene/scene-marker.ts"
+          },
+          "tagName": "eos-scene-marker",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "EosSceneMarker",
+          "declaration": {
+            "name": "EosSceneMarker",
+            "module": "src/components/scene/scene-marker.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/scene/scene.css.ts",
       "declarations": [
         {
@@ -2505,6 +2628,11 @@
           "kind": "variable",
           "name": "SCENE_ITEM_STYLES",
           "default": "` ${SCENE_THEME_TOKENS} :host { position: absolute; top: var(--eos-scene-item-y, 50%); left: var(--eos-scene-item-x, 50%); z-index: var(--eos-scene-item-z, 1); display: block; transform: translate(var(--eos-scene-item-shift-x, -50%), var(--eos-scene-item-shift-y, -50%)); color: var(--eos-color-foreground); pointer-events: auto; } :host([hidden]) { display: none; } .content { display: block; } `"
+        },
+        {
+          "kind": "variable",
+          "name": "SCENE_MARKER_STYLES",
+          "default": "` ${SCENE_THEME_TOKENS} :host { --_surface: var(--scene-surface, var(--eos-color-surface)); --_foreground: var(--scene-foreground, var(--eos-color-foreground)); --_muted: var(--scene-muted, var(--eos-color-muted-foreground, var(--_foreground))); --_border: var(--scene-border, var(--eos-color-border)); --_label-offset: calc(50% + 11px); --_marker-ink: #171717; --_marker-pill: rgb(255 255 255 / 78%); --_marker-ring: rgb(255 255 255 / 94%); position: relative; display: inline-block; vertical-align: top; } :host-context(.dark), :host-context([data-theme=\"dark\"]), :host-context([data-eos-theme=\"dark\"]), :host([data-eos-theme=\"dark\"]) { --_marker-ink: #fff; --_marker-pill: rgb(0 0 0 / 58%); --_marker-ring: rgb(0 0 0 / 78%); } button { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: transparent; padding: 0; color: inherit; font: inherit; cursor: var(--eos-scene-marker-cursor, pointer); touch-action: none; } button:focus-visible .dot { outline: 2px solid var(--_marker-ink); outline-offset: 2px; } .dot { box-sizing: border-box; inline-size: 10px; block-size: 10px; border: 1.5px solid var(--_marker-ring); border-radius: 50%; background: var(--_marker-ink); box-shadow: 0 0 3px 1px rgb(0 0 0 / 58%); } .label { position: absolute; inset-inline-start: var(--_label-offset); inset-block-start: 50%; transform: translateY(-50%); max-inline-size: min(18rem, 44vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 999px; background: var(--_marker-pill); padding: 6px 12px; color: var(--_marker-ink); font-size: 14px; font-weight: 500; line-height: 20px; box-shadow: 0 1px 5px rgb(0 0 0 / 14%); } :host([label-side=\"left\"]) .label { inset-inline-start: auto; inset-inline-end: var(--_label-offset); } .card { position: absolute; inset-block-end: calc(50% + 18px); inset-inline-start: calc(50% + 24px); box-sizing: border-box; inline-size: min(300px, 70vw); max-block-size: min(200px, 45vh); overflow: auto; overflow-wrap: anywhere; border: 1px solid var(--_border); border-radius: 12px; background: var(--_surface); color: var(--_foreground); padding: 16px; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); cursor: auto; } :host([card-side=\"left\"]) .card { inset-inline-start: auto; inset-inline-end: calc(50% + 24px); } :host([placement=\"below\"]) .card { inset-block-end: auto; inset-block-start: calc(50% + 18px); } .title { margin-bottom: 4px; font-size: 16px; font-weight: 500; line-height: 24px; } .description { color: var(--_muted); font-size: 14px; line-height: 20px; white-space: pre-wrap; } [hidden] { display: none; } `"
         }
       ],
       "exports": [
@@ -2521,6 +2649,14 @@
           "name": "SCENE_ITEM_STYLES",
           "declaration": {
             "name": "SCENE_ITEM_STYLES",
+            "module": "src/components/scene/scene.css.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SCENE_MARKER_STYLES",
+          "declaration": {
+            "name": "SCENE_MARKER_STYLES",
             "module": "src/components/scene/scene.css.ts"
           }
         }
@@ -2814,7 +2950,7 @@
                 {
                   "name": "options",
                   "type": {
-                    "text": "{\n\t\tcontentSize: number;\n\t\tviewportSize: number;\n\t\tscrollOffset: number;\n\t}"
+                    "text": "{\r\n\t\tcontentSize: number;\r\n\t\tviewportSize: number;\r\n\t\tscrollOffset: number;\r\n\t}"
                   }
                 },
                 {
@@ -2830,7 +2966,7 @@
                   "name": "options.scrollOffset"
                 }
               ],
-              "description": "虚拟列表模式：手动设置滚动状态。\n适用于虚拟列表/虚拟滚动场景，DOM 实际高度与逻辑内容高度不一致时使用。"
+              "description": "虚拟列表模式：手动设置滚动状态。\r\n适用于虚拟列表/虚拟滚动场景，DOM 实际高度与逻辑内容高度不一致时使用。"
             },
             {
               "kind": "method",

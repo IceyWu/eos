@@ -10,24 +10,21 @@ import {
   SearchDialogOverlay,
   type SharedProps,
 } from 'fumadocs-ui/components/dialog/search';
-import { useDocsSearch } from 'fumadocs-core/search/client';
-import { staticClient } from 'fumadocs-core/search/client/orama-static';
+import { useStaticSearch } from 'fumadocs-core/search/client';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { withDocsPrerenderPath } from '@/lib/shared';
 
 export default function DefaultSearchDialog(props: SharedProps) {
   const { locale } = useI18n();
-  const { search, setSearch, query } = useDocsSearch({
-    client: staticClient({
-      locale,
-    }),
-  });
-  const items = query.data && query.data !== 'empty'
-    ? query.data.map((item) => ({ ...item, url: withDocsPrerenderPath(item.url) }))
-    : query.data;
+  const { search, onSearchChange, data, isLoading } = useStaticSearch({ locale });
+  const items = data?.items.map((item) =>
+    item.type === 'table'
+      ? { ...item, rows: item.rows.map((row) => ({ ...row, url: withDocsPrerenderPath(row.url) })) }
+      : { ...item, url: withDocsPrerenderPath(item.url) },
+  );
 
   return (
-    <SearchDialog search={search} onSearchChange={setSearch} isLoading={query.isLoading} {...props}>
+    <SearchDialog search={search} onSearchChange={onSearchChange} isLoading={isLoading} {...props}>
       <SearchDialogOverlay />
       <SearchDialogContent>
         <SearchDialogHeader>
@@ -35,7 +32,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
           <SearchDialogInput />
           <SearchDialogClose />
         </SearchDialogHeader>
-        <SearchDialogList items={items !== 'empty' ? items : null} />
+        <SearchDialogList items={items ?? null} />
       </SearchDialogContent>
     </SearchDialog>
   );
